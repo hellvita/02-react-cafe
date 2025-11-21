@@ -1,0 +1,35 @@
+import css from "./VoteOptions.module.css";
+import clsx from "clsx";
+import type { VoteType } from "../../types/votes";
+
+interface VoteOptionsProps {
+  onVote: (type: VoteType) => void;
+  onReset: () => void;
+  canReset: boolean;
+}
+
+export default function VoteOptions({
+  onVote,
+  onReset,
+  canReset,
+}: VoteOptionsProps) {
+  return (
+    <div className={css.container}>
+      <button className={css.button} onClick={() => onVote("good")}>
+        Good
+      </button>
+      <button className={css.button} onClick={() => onVote("neutral")}>
+        Neutral
+      </button>
+      <button className={css.button} onClick={() => onVote("bad")}>
+        Bad
+      </button>
+      <button
+        className={clsx(css.button, css.reset, canReset ? "" : css.hidden)}
+        onClick={onReset}
+      >
+        Reset
+      </button>
+    </div>
+  );
+}
