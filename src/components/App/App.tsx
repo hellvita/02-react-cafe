@@ -12,6 +12,11 @@ export default function App() {
     bad: 0,
   });
 
+  const getTotalVotes = () =>
+    Object.values(votes).reduce((acc, value) => acc + value, 0);
+  const getPositiveRate = () =>
+    getTotalVotes() ? Math.round((votes.good / getTotalVotes()) * 100) : 0;
+
   const handleVote = (type: VoteType) => {
     setVotes({ ...votes, [type]: votes[type] + 1 });
   };
@@ -23,7 +28,11 @@ export default function App() {
     <div className={css.app}>
       <CafeInfo />
       <VoteOptions onVote={handleVote} onReset={resetVotes} canReset={true} />
-      <VoteStats votes={votes} totalVotes={0} positiveRate={0} />
+      <VoteStats
+        votes={votes}
+        totalVotes={getTotalVotes()}
+        positiveRate={getPositiveRate()}
+      />
     </div>
   );
 }
