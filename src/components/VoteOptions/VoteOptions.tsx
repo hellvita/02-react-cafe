@@ -24,12 +24,11 @@ export default function VoteOptions({
       <button className={css.button} onClick={() => onVote("bad")}>
         Bad
       </button>
-      <button
-        className={clsx(css.button, css.reset, canReset ? "" : css.hidden)}
-        onClick={onReset}
-      >
-        Reset
-      </button>
+      {canReset && (
+        <button className={clsx(css.button, css.reset)} onClick={onReset}>
+          Reset
+        </button>
+      )}
     </div>
   );
 }
